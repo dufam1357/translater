@@ -7,6 +7,7 @@ from googletrans import Translator
 duration = 5 
 sample_rate = 44100
 live = 3
+c = input('напиши язык = англ-EN,испанский-ES')
 words_by_level = {
     "easy": ["кот", "собака", "яблоко", "молоко", "солнце"],
     "medium": ["банан", "школа", "друг", "окно", "жёлтый"],
@@ -35,10 +36,10 @@ for word in words:
         recognizer = sr.Recognizer()
         audio = recognizer.record(source)
         try:
-            text = recognizer.recognize_google(audio, language="ru-RU")
+            text = recognizer.recognize_google(audio, language=c)
             print("Ты сказал:", text)
             t = Translator()
-            trans = t.translate(word, dest='EN').text
+            trans = t.translate(word, dest=c).text
             print(trans)
             if text.lower() == trans.lower():
                 print('все совпадает молодец😁')
