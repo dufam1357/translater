@@ -48,7 +48,7 @@ for word in words:
                 live -= 1
                 print('у тебя отнялоась 1 жизнь, осталось' , live)
         except sr.UnknownValueError:
-            print('не удалось распзнать речь')
+            print('не удалось распознать речь')
         except sr.RequestError as e:
             print(f"Ошибка сервиса: {e}")
             
